@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Shoot | BHARAT STUDIO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="booking-page">
+
+    <div class="container">
+        <div class="text-center m-bottom-2">
+            <a href="index.html" class="btn-text">&larr; Back to Home</a>
+        </div>
+
+        <div class="booking-container reveal active">
+            <div class="step-indicator">
+                <div class="step active" data-step="1">1</div>
+                <div class="step" data-step="2">2</div>
+                <div class="step" data-step="3">3</div>
+            </div>
+
+            <form id="multi-step-booking" class="booking-form">
+                <!-- Step 1: Event Details -->
+                <div class="form-step active" id="step-1">
+                    <h2>Event <span class="text-accent-red">Details</span></h2>
+                    <div class="form-group">
+                        <label>What are we capturing?</label>
+                        <div class="custom-select" id="custom-event-select">
+                            <div class="select-trigger" id="select-trigger">Select Event Type</div>
+                            <div class="custom-options">
+                                <div class="custom-option" data-value="Wedding">Wedding Photography</div>
+                                <div class="custom-option" data-value="Pre-Wedding">Pre-Wedding Shoot</div>
+                                <div class="custom-option" data-value="Event">Event Coverage</div>
+                                <div class="custom-option" data-value="Fashion">Fashion / Portfolio</div>
+                                <div class="custom-option" data-value="Commercial">Commercial / Branding</div>
+                            </div>
+                            <input type="hidden" id="event-type" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Date</label>
+                        <input type="date" id="event-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Location / Venue</label>
+                        <input type="text" id="event-location" placeholder="e.g. Bargarh, Odisha" required>
+                    </div>
+                    <div class="btn-group">
+                        <span></span> <!-- Spacer -->
+                        <button type="button" class="btn btn-primary" id="next-1">Next Step &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Client Info -->
+                <div class="form-step" id="step-2">
+                    <h2>About <span class="text-accent-red">You</span></h2>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="client-name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="client-phone" placeholder="Enter your mobile number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="client-email" placeholder="Enter your email">
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-outline btn-prev" id="prev-2">&larr; Back</button>
+                        <button type="button" class="btn btn-primary" id="next-2">Last Step &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Final Review -->
+                <div class="form-step" id="step-3">
+                    <h2>Final <span class="text-accent-red">Review</span></h2>
+                    <div class="info-card" id="booking-summary" style="margin-bottom: 2rem; background: rgba(255,255,255,0.05);">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div class="form-group">
+                        <label>Special Requirements (Optional)</label>
+                        <textarea id="client-message" rows="3" placeholder="Tell us more about your vision..."></textarea>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-outline btn-prev" id="prev-3">&larr; Back</button>
+                        <button type="submit" class="btn btn-yellow">Confirm via WhatsApp</button>
+                    </div>
+                </div>
+
+                <!-- Success State -->
+                <div class="form-step" id="success-step">
+                    <div class="success-screen">
+                        <div class="success-icon">✨</div>
+                        <h2>Booking <span class="text-accent-yellow">Initiated!</span></h2>
+                        <p>We are redirecting you to WhatsApp to finalize the details.</p>
+                        <a href="index.html" class="btn btn-primary m-top-2">Return Home</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="booking.js"></script>
+</body>
+</html>
